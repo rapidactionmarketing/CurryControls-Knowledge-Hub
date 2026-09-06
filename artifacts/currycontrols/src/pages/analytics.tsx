@@ -1,5 +1,14 @@
-import { useState } from 'react';
-import { AlertCircle, CheckCircle2, CircleDot, Database, HardDrive, RefreshCw } from 'lucide-react';
+import { FormEvent, useEffect, useState } from 'react';
+import {
+  AlertCircle,
+  CheckCircle2,
+  CircleDot,
+  Database,
+  HardDrive,
+  LockKeyhole,
+  LogOut,
+  RefreshCw,
+} from 'lucide-react';
 import { useGetAnalyticsSummary } from '@workspace/api-client-react';
 import type { AnalyticsCount, AnalyticsSearchTerm } from '@workspace/api-client-react';
 import { Seo } from '@/components/seo/seo';
@@ -14,6 +23,13 @@ import { DailyChart } from '@/components/blocks/daily-chart';
  */
 
 const RANGES = [7, 30, 90] as const;
+type AuthState = 'checking' | 'signed-out' | 'authenticated';
+
+async function readJson<T>(response: Response): Promise<T | null> {
+  const contentType = response.headers.get('content-type') ?? '';
+  if (!contentType.toLowerCase().includes('application/json')) return null;
+  return (await response.json().catch(() => null)) as T | null;
+}
 
 /** Core Web Vitals assessment thresholds, in milliseconds except CLS. */
 const VITAL_THRESHOLDS: Record<string, { good: number; poor: number; unit: string }> = {
@@ -25,7 +41,74 @@ const VITAL_THRESHOLDS: Record<string, { good: number; poor: number; unit: strin
 
 export function AnalyticsPage() {
   const [days, setDays] = useState<number>(30);
-  const { data, isLoading, isError, refetch, isFetching } = useGetAnalyticsSummary({ days });
+  const [authState, setAuthState] = useState<AuthState>('checking');
+  const [authError, setAuthError] = useState('');
+  const { data, isLoading, isError, refetch, isFetching } = useGetAnalyticsSummary(
+    { days },
+    {
+      query: { enabled: authState === 'authenticated' },
+      request: { credentials: 'include' },
+    },
+  );
+
+  useEffect(() => {
+    let cancelled = false;
+    void fetch('/api/analytics/session', { credentials: 'include' })
+      .then(async (response) => {
+        const result = await readJson<{ authenticated?: boolean; error?: string }>(response);
+        if (cancelled) return;
+        if (response.ok && result?.authenticated) {
+          setAuthState('authenticated');
+          return;
+        }
+        setAuthError(
+          response.ok && !result
+            ? 'The analytics API is not connected to this site host.'
+            : response.ok
+              ? ''
+              : result?.error || 'The analytics service could not be reached.',
+        );
+        setAuthState('signed-out');
+      })
+      .catch(() => {
+        if (!cancelled) {
+          setAuthError('The analytics service could not be reached.');
+          setAuthState('signed-out');
+        }
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  async function login(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const form = new FormData(event.currentTarget);
+    const password = String(form.get('password') ?? '');
+    setAuthError('');
+
+    try {
+      const response = await fetch('/api/analytics/login', {
+        method: 'POST',
+        credentials: 'include',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ password }),
+      });
+      const result = await readJson<{ authenticated?: boolean; error?: string }>(response);
+      if (!result) throw new Error('The analytics API is not connected to this site host.');
+      if (!response.ok) throw new Error(result?.error || 'Unable to sign in.');
+      event.currentTarget.reset();
+      setAuthState('authenticated');
+    } catch (error) {
+      setAuthError(error instanceof Error ? error.message : 'Unable to sign in.');
+    }
+  }
+
+  async function logout() {
+    await fetch('/api/analytics/logout', { method: 'POST', credentials: 'include' }).catch(() => undefined);
+    setAuthState('signed-out');
+    setAuthError('');
+  }
 
   return (
     <>
@@ -49,39 +132,51 @@ export function AnalyticsPage() {
             </div>
 
             <div className="flex items-center gap-2">
-              <div className="flex rounded border border-[hsl(var(--rule))] bg-white p-0.5" role="group" aria-label="Reporting window">
-                {RANGES.map((range) => (
+              {authState === 'authenticated' && (
+                <>
+                  <div className="flex rounded border border-[hsl(var(--rule))] bg-white p-0.5" role="group" aria-label="Reporting window">
+                    {RANGES.map((range) => (
+                      <button
+                        key={range}
+                        type="button"
+                        onClick={() => setDays(range)}
+                        aria-pressed={days === range}
+                        className={`rounded px-3 py-1.5 text-[0.8rem] font-semibold ${
+                          days === range
+                            ? 'bg-[hsl(var(--navy))] text-white'
+                            : 'text-[hsl(var(--ink-2))] hover:bg-[hsl(var(--surface))]'
+                        }`}
+                        data-testid={`range-${range}`}
+                      >
+                        {range}d
+                      </button>
+                    ))}
+                  </div>
                   <button
-                    key={range}
                     type="button"
-                    onClick={() => setDays(range)}
-                    aria-pressed={days === range}
-                    className={`rounded px-3 py-1.5 text-[0.8rem] font-semibold ${
-                      days === range
-                        ? 'bg-[hsl(var(--navy))] text-white'
-                        : 'text-[hsl(var(--ink-2))] hover:bg-[hsl(var(--surface))]'
-                    }`}
-                    data-testid={`range-${range}`}
+                    onClick={() => void refetch()}
+                    className="cc-btn cc-btn-outline p-2"
+                    aria-label="Refresh"
                   >
-                    {range}d
+                    <RefreshCw size={15} aria-hidden="true" className={isFetching ? 'animate-spin' : ''} />
                   </button>
-                ))}
-              </div>
-              <button
-                type="button"
-                onClick={() => void refetch()}
-                className="cc-btn cc-btn-outline p-2"
-                aria-label="Refresh"
-              >
-                <RefreshCw size={15} aria-hidden="true" className={isFetching ? 'animate-spin' : ''} />
-              </button>
+                  <button type="button" onClick={() => void logout()} className="cc-btn cc-btn-outline gap-1.5">
+                    <LogOut size={14} aria-hidden="true" />
+                    Sign out
+                  </button>
+                </>
+              )}
             </div>
           </div>
         </div>
       </header>
 
       <div className="cc-container py-9">
-        {isLoading ? (
+        {authState === 'checking' ? (
+          <p className="text-[0.9rem] text-[hsl(var(--ink-2))]">Checking analytics access…</p>
+        ) : authState === 'signed-out' ? (
+          <AnalyticsLogin onSubmit={login} error={authError} />
+        ) : isLoading ? (
           <p className="text-[0.9rem] text-[hsl(var(--ink-2))]">Loading…</p>
         ) : isError || !data ? (
           <div className="cc-card max-w-2xl p-6" data-testid="analytics-error">
@@ -226,6 +321,46 @@ pnpm --filter @workspace/api-server run dev</pre>
         )}
       </div>
     </>
+  );
+}
+
+function AnalyticsLogin({ onSubmit, error }: { onSubmit: (event: FormEvent<HTMLFormElement>) => void; error: string }) {
+  return (
+    <section className="cc-card max-w-lg p-6" aria-labelledby="analytics-login-heading" data-testid="analytics-login">
+      <div className="flex items-center gap-2 text-[hsl(var(--navy))]">
+        <LockKeyhole size={18} aria-hidden="true" />
+        <span className="cc-eyebrow">Private dashboard</span>
+      </div>
+      <h2 id="analytics-login-heading" className="cc-h2 mt-2">
+        Sign in to site analytics
+      </h2>
+      <p className="mt-2.5 text-[0.92rem] leading-7 text-[hsl(var(--ink-2))]">
+        This dashboard is for the CurryControls site administrator. Your password is sent only to
+        the site API over the current connection.
+      </p>
+      <form className="mt-5 space-y-3" onSubmit={onSubmit}>
+        <label className="block text-[0.8rem] font-semibold text-[hsl(var(--navy))]" htmlFor="analytics-password">
+          Dashboard password
+        </label>
+        <input
+          id="analytics-password"
+          name="password"
+          type="password"
+          required
+          autoComplete="current-password"
+          className="w-full rounded border border-[hsl(var(--input))] bg-white px-3 py-2.5 text-[0.9rem] text-[hsl(var(--ink))] outline-none focus:border-[hsl(var(--accent-blue))] focus:ring-2 focus:ring-[hsl(var(--accent-blue))]/30"
+        />
+        <button type="submit" className="cc-btn cc-btn-primary gap-2">
+          <LockKeyhole size={15} aria-hidden="true" />
+          Sign in
+        </button>
+        {error && (
+          <p className="text-[0.8rem] text-[hsl(var(--destructive))]" role="alert">
+            {error}
+          </p>
+        )}
+      </form>
+    </section>
   );
 }
 

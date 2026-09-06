@@ -3,6 +3,7 @@ import { ExternalLink, Phone } from 'lucide-react';
 import { CONTACT, DISCLAIMERS, SITE } from '@/data/site';
 import { LEGAL } from '@/data/site-legal';
 import { PROJECTS } from '@/data/projects';
+import { NewsletterSignup } from '@/components/blocks/newsletter-signup';
 
 const KNOWLEDGE_LINKS = [
   { href: '/controls', label: 'Controls' },
@@ -82,6 +83,7 @@ export function SiteFooter() {
                 {CONTACT.person}'s contact information for {SITE.name} and his personal projects.
               </p>
             </div>
+            <NewsletterSignup />
           </div>
 
           <FooterColumn title="Knowledge Base" links={KNOWLEDGE_LINKS} />

@@ -6,6 +6,14 @@ import {
 import { getAnalyticsStore, type StoredEvent } from "../lib/analytics-store";
 import { summarize } from "../lib/analytics-summary";
 import { logger } from "../lib/logger";
+import {
+  analyticsAuthConfigured,
+  checkAnalyticsPassword,
+  clearAnalyticsSession,
+  isAnalyticsSessionValid,
+  requireAnalyticsAuth,
+  setAnalyticsSession,
+} from "../lib/analytics-auth";
 
 const router: IRouter = Router();
 
@@ -27,6 +35,7 @@ const clamp = (value: unknown, limit: number): string | undefined => {
 const WINDOW_MS = 60_000;
 const MAX_BATCHES_PER_WINDOW = 60;
 const buckets = new Map<string, { count: number; resetAt: number }>();
+const loginBuckets = new Map<string, { count: number; resetAt: number }>();
 
 function rateLimited(req: Request): boolean {
   const address = req.ip ?? "unknown";
@@ -45,6 +54,18 @@ function rateLimited(req: Request): boolean {
   }
   bucket.count += 1;
   return bucket.count > MAX_BATCHES_PER_WINDOW;
+}
+
+function loginRateLimited(req: Request): boolean {
+  const address = req.ip ?? "unknown";
+  const now = Date.now();
+  const bucket = loginBuckets.get(address);
+  if (!bucket || bucket.resetAt <= now) {
+    loginBuckets.set(address, { count: 1, resetAt: now + 15 * 60_000 });
+    return false;
+  }
+  bucket.count += 1;
+  return bucket.count > 10;
 }
 
 /**
@@ -107,7 +128,34 @@ router.post("/analytics/events", async (req, res) => {
   res.status(202).json({ accepted: stored.length });
 });
 
-router.get("/analytics/summary", async (req, res) => {
+router.post("/analytics/login", (req, res) => {
+  if (!analyticsAuthConfigured()) {
+    res.status(503).json({ error: "Analytics authentication is not configured" });
+    return;
+  }
+  if (loginRateLimited(req)) {
+    res.status(429).json({ error: "Too many login attempts. Try again later." });
+    return;
+  }
+  if (!checkAnalyticsPassword(req.body?.password)) {
+    res.status(401).json({ error: "Incorrect password" });
+    return;
+  }
+
+  setAnalyticsSession(res);
+  res.json({ authenticated: true });
+});
+
+router.get("/analytics/session", (req, res) => {
+  res.json({ authenticated: isAnalyticsSessionValid(req) });
+});
+
+router.post("/analytics/logout", (req, res) => {
+  clearAnalyticsSession(res);
+  res.json({ authenticated: false });
+});
+
+router.get("/analytics/summary", requireAnalyticsAuth, async (req, res) => {
   const params = GetAnalyticsSummaryQueryParams.safeParse(req.query);
   const days = params.success ? (params.data.days ?? 30) : 30;
 

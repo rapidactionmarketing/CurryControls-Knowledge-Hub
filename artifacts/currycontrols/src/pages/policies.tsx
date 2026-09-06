@@ -121,11 +121,12 @@ export function PrivacyPage() {
       <H2>What is not collected</H2>
       <Bullets
         items={[
-          'No name, email address, or any other personal detail, unless you type one into the contact form yourself.',
+          'No name, email address, or any other personal detail, unless you type one into the contact or newsletter signup form yourself.',
           'No IP address. The server does not record one, and there is no log of visitor addresses in the analytics store.',
           'No cookies of any kind, and no advertising or cross-site identifier.',
           'No profile that persists between visits. The session identifier is a random value your browser discards when the tab closes, so a return visit is indistinguishable from a first visit.',
           'No third-party analytics, advertising, tag manager, or social tracking script. Nothing on this site reports to another company.',
+          'Newsletter subscribers are stored on the site’s Hosting.com account so technical updates can be sent. You can unsubscribe from any newsletter message.',
         ]}
       />
 

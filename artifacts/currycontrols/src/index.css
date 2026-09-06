@@ -477,6 +477,29 @@
   .cc-mega .cc-mega-link:hover {
     color: #fff;
   }
+  .cc-full-contents-heading {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: hsl(var(--navy));
+  }
+  .cc-full-contents-heading:hover {
+    color: hsl(var(--accent-blue));
+  }
+  .cc-full-contents-link {
+    display: block;
+    padding: 0.24rem 0;
+    font-size: 0.845rem;
+    line-height: 1.4;
+    color: hsl(var(--ink-2));
+    border-radius: 3px;
+  }
+  .cc-full-contents-link:hover {
+    color: hsl(var(--accent-blue));
+    background: hsl(var(--surface));
+  }
   .cc-mega-scroll {
     max-height: min(70vh, 620px);
     overflow-y: auto;

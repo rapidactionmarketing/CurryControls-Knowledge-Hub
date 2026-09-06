@@ -142,14 +142,14 @@ export function HubPage({ nav }: { nav: NavEntry }) {
                       <div key={child.path}>
                         <Link
                           href={child.path}
-                          className="cc-mega-col-title hover:text-[hsl(var(--accent-blue))]"
+                          className="cc-full-contents-heading"
                         >
                           {label(child.node)}
                         </Link>
                         <ul className="mt-2 space-y-0.5">
                           {getChildren(child).map((grandchild) => (
                             <li key={grandchild.path}>
-                              <Link href={grandchild.path} className="cc-mega-link">
+                              <Link href={grandchild.path} className="cc-full-contents-link">
                                 {label(grandchild.node)}
                                 {hasContent(grandchild.path) && (
                                   <span

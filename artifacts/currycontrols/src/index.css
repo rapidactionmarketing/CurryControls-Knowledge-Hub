@@ -481,6 +481,20 @@
     max-height: min(70vh, 620px);
     overflow-y: auto;
     overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: hsl(213 62% 29%) hsl(var(--navy-2));
+  }
+  .cc-mega-scroll::-webkit-scrollbar,
+  .cc-drawer-panel > nav::-webkit-scrollbar {
+    width: 6px;
+  }
+  .cc-mega-scroll::-webkit-scrollbar-track {
+    background: hsl(var(--navy-2));
+  }
+  .cc-mega-scroll::-webkit-scrollbar-thumb {
+    background: hsl(213 62% 29%);
+    border: 1px solid hsl(var(--navy-2));
+    border-radius: 999px;
   }
 
   /* ---------------------------------------------------------------- *
@@ -501,6 +515,18 @@
     color: hsl(var(--ink));
     display: flex;
     flex-direction: column;
+  }
+  .cc-drawer-panel > nav {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--rule)) #fff;
+  }
+  .cc-drawer-panel > nav::-webkit-scrollbar-track {
+    background: #fff;
+  }
+  .cc-drawer-panel > nav::-webkit-scrollbar-thumb {
+    background: hsl(var(--rule));
+    border: 1px solid #fff;
+    border-radius: 999px;
   }
   .cc-acc-trigger {
     display: flex;

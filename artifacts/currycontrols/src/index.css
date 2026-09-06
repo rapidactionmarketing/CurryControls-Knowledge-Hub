@@ -647,13 +647,13 @@
   }
   .cc-notice-instruction {
     color: #fff;
-    font-size: 0.95rem;
+    font-size: 1.1rem;
     font-weight: 700;
-    letter-spacing: 0.12em;
+    letter-spacing: 0.1em;
   }
   .cc-notice-brand {
     color: #fff;
-    font-size: clamp(0.95rem, 0.84rem + 0.35vw, 1.2rem);
+    font-size: clamp(0.8rem, 0.72rem + 0.25vw, 1rem);
     letter-spacing: 0.01em;
   }
   .cc-notice-secondary-button {

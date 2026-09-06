@@ -76,7 +76,7 @@ export function ArticlesPage({ categorySlug = null }: { categorySlug?: string | 
         )}
       />
 
-      <header className="border-b border-[hsl(var(--rule))] bg-[hsl(var(--surface))]">
+      <header className="cc-page-hero border-b border-[hsl(var(--rule))]">
         <div className="cc-container py-9">
           <Breadcrumbs trail={trail} />
           <h1 className="cc-h1 mt-4">{active ? active.node.title : 'Articles'}</h1>

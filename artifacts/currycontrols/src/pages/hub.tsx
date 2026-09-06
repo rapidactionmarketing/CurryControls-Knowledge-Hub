@@ -70,7 +70,7 @@ export function HubPage({ nav }: { nav: NavEntry }) {
         )}
       />
 
-      <header className={isSection ? 'border-b border-[hsl(var(--rule))] bg-[hsl(var(--surface))]' : 'border-b border-[hsl(var(--rule))]'}>
+      <header className={isSection ? 'cc-page-hero border-b border-[hsl(var(--rule))]' : 'border-b border-[hsl(var(--rule))]'}>
         <div className="cc-container py-8 sm:py-10">
           <Breadcrumbs trail={trail} />
 

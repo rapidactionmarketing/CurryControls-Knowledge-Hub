@@ -123,7 +123,7 @@ export function HomePage() {
       </section>
 
       {/* Search */}
-      <section className="border-b border-[hsl(var(--rule))] bg-[hsl(var(--surface))]">
+      <section className="cc-page-hero border-b border-[hsl(var(--rule))]">
         <div className="cc-container py-8">
           <div className="mx-auto max-w-2xl text-center">
             <h2 className="cc-h3">Search the knowledge base</h2>

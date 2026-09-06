@@ -49,7 +49,7 @@ export function ProjectsPage() {
         )}
       />
 
-      <header className="border-b border-[hsl(var(--rule))] bg-[hsl(var(--surface))]">
+      <header className="cc-page-hero border-b border-[hsl(var(--rule))]">
         <div className="cc-container py-9">
           <Breadcrumbs trail={[{ name: 'Tools & Projects', path: '/tools-projects' }]} />
           <p className="cc-eyebrow mt-4">Eric Sullivan's Personal Projects</p>
@@ -157,7 +157,7 @@ export function ProjectDetailPage({ slug }: { slug: string }) {
         )}
       />
 
-      <header className="border-b border-[hsl(var(--rule))] bg-[hsl(var(--surface))]">
+      <header className="cc-page-hero border-b border-[hsl(var(--rule))]">
         <div className="cc-container py-9">
           <Breadcrumbs trail={trail} />
 

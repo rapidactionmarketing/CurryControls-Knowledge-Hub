@@ -64,7 +64,7 @@ export function AboutSitePage() {
         )}
       />
 
-      <header className="border-b border-[hsl(var(--rule))] bg-[hsl(var(--surface))]">
+      <header className="cc-page-hero border-b border-[hsl(var(--rule))]">
         <div className="cc-container py-9">
           <Breadcrumbs trail={trail} />
           <h1 className="cc-h1 mt-4">About CurryControls.com</h1>
@@ -215,7 +215,7 @@ export function OwnershipPage() {
         )}
       />
 
-      <header className="border-b border-[hsl(var(--rule))] bg-[hsl(var(--surface))]">
+      <header className="cc-page-hero border-b border-[hsl(var(--rule))]">
         <div className="cc-container py-9">
           <Breadcrumbs trail={trail} />
           <h1 className="cc-h1 mt-4">{LEGAL.ownershipPage.title}</h1>
@@ -287,7 +287,7 @@ export function AboutEricPage() {
         )}
       />
 
-      <header className="border-b border-[hsl(var(--rule))] bg-[hsl(var(--surface))]">
+      <header className="cc-page-hero border-b border-[hsl(var(--rule))]">
         <div className="cc-container py-9">
           <Breadcrumbs trail={trail} />
           <h1 className="cc-h1 mt-4">About Eric Sullivan</h1>

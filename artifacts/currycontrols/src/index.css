@@ -375,35 +375,19 @@
   }
 
   .cc-header {
-    background: hsl(var(--navy));
-    border-bottom: 1px solid hsl(0 0% 100% / 0.16);
-    color: #fff;
+    background: #fff;
+    border-bottom: 1px solid hsl(var(--rule));
+    color: hsl(var(--navy));
   }
   .cc-header-search {
-    color: rgb(255 255 255 / 0.72);
-    border-color: rgb(255 255 255 / 0.3);
-    background: rgb(255 255 255 / 0.06);
-  }
-  .cc-header-search:hover {
-    border-color: rgb(255 255 255 / 0.7);
-    background: rgb(255 255 255 / 0.1);
-  }
-  .cc-header-action {
-    color: #fff;
-  }
-  .cc-header .cc-header-action.cc-btn-outline {
-    border-color: rgb(255 255 255 / 0.35);
-    color: #fff;
-    background: transparent;
-  }
-  .cc-header .cc-header-action.cc-btn-outline:hover {
-    border-color: #fff;
-    color: hsl(var(--navy));
+    color: hsl(var(--ink-2));
     background: #fff;
   }
-  .cc-header .cc-header-action.cc-btn-ghost:hover {
-    color: #fff;
-    background: rgb(255 255 255 / 0.12);
+  .cc-header-search:hover {
+    background: hsl(var(--surface));
+  }
+  .cc-header-action {
+    color: hsl(var(--navy));
   }
   .cc-sticky {
     position: sticky;
@@ -423,7 +407,7 @@
     font-weight: 600;
     letter-spacing: 0.015em;
     text-transform: uppercase;
-    color: #fff;
+    color: hsl(var(--navy));
     white-space: nowrap;
   }
   /* Below ~1200px the row can still run out of space. Scrolling it beats
@@ -438,8 +422,8 @@
   }
   .cc-navlink:hover,
   .cc-navlink[data-open='true'] {
-    background: rgb(255 255 255 / 0.12);
-    color: #fff;
+    background: hsl(var(--surface));
+    color: hsl(var(--accent-blue));
   }
   .cc-navlink[data-current='true'] {
     box-shadow: inset 0 -2px 0 hsl(var(--accent-blue));
@@ -513,8 +497,8 @@
     position: absolute;
     inset: 0 0 0 auto;
     width: min(420px, 100%);
-    background: linear-gradient(160deg, hsl(var(--navy)) 0%, hsl(var(--navy-2)) 100%);
-    color: #fff;
+    background: #fff;
+    color: hsl(var(--ink));
     display: flex;
     flex-direction: column;
   }
@@ -527,20 +511,40 @@
     padding: 0.8rem 0;
     text-align: left;
     font-weight: 600;
-    color: #fff;
-    border-bottom: 1px solid rgb(255 255 255 / 0.16);
+    color: hsl(var(--navy));
+    border-bottom: 1px solid hsl(var(--rule));
   }
   .cc-acc-leaf {
     display: block;
     padding: 0.6rem 0;
-    color: rgb(255 255 255 / 0.8);
-    border-bottom: 1px solid rgb(255 255 255 / 0.14);
+    color: hsl(var(--ink-2));
+    border-bottom: 1px solid hsl(var(--rule) / 0.6);
     font-size: 0.9rem;
   }
   .cc-acc-trigger:hover,
   .cc-acc-leaf:hover {
+    color: hsl(var(--accent-blue));
+    background: hsl(var(--surface));
+  }
+
+  /* Shared hero surface for content and taxonomy pages. */
+  .cc-page-hero {
     color: #fff;
-    background: rgb(255 255 255 / 0.08);
+    background: linear-gradient(135deg, hsl(var(--navy)) 0%, hsl(var(--navy-2)) 100%);
+    border-color: rgb(255 255 255 / 0.18);
+  }
+  .cc-page-hero .cc-h1,
+  .cc-page-hero .cc-lead,
+  .cc-page-hero .cc-eyebrow,
+  .cc-page-hero p,
+  .cc-page-hero nav,
+  .cc-page-hero nav a,
+  .cc-page-hero nav span,
+  .cc-page-hero nav svg {
+    color: #fff !important;
+  }
+  .cc-page-hero nav a:hover {
+    color: hsl(200 90% 82%) !important;
   }
 
   /* Sticky mobile call action */

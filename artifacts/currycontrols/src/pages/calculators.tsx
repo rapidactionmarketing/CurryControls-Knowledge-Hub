@@ -57,7 +57,7 @@ export function CalculatorsIndexPage() {
         )}
       />
 
-      <header className="border-b border-[hsl(var(--rule))] bg-[hsl(var(--surface))]">
+      <header className="cc-page-hero border-b border-[hsl(var(--rule))]">
         <div className="cc-container py-9">
           <Breadcrumbs trail={trail} />
           <h1 className="cc-h1 mt-4">Calculators</h1>
@@ -180,7 +180,7 @@ export function CalculatorPage({ slug }: { slug: string }) {
         )}
       />
 
-      <header className="border-b border-[hsl(var(--rule))] bg-[hsl(var(--surface))]">
+      <header className="cc-page-hero border-b border-[hsl(var(--rule))]">
         <div className="cc-container py-8">
           <Breadcrumbs trail={trail} />
           <p className="cc-eyebrow mt-4">{calculator.category}</p>
@@ -389,7 +389,7 @@ export function TablesIndexPage() {
         )}
       />
 
-      <header className="border-b border-[hsl(var(--rule))] bg-[hsl(var(--surface))]">
+      <header className="cc-page-hero border-b border-[hsl(var(--rule))]">
         <div className="cc-container py-9">
           <Breadcrumbs trail={trail} />
           <h1 className="cc-h1 mt-4">Reference tables</h1>
@@ -459,7 +459,7 @@ export function TablePage({ slug }: { slug: string }) {
         )}
       />
 
-      <header className="border-b border-[hsl(var(--rule))] bg-[hsl(var(--surface))]">
+      <header className="cc-page-hero border-b border-[hsl(var(--rule))]">
         <div className="cc-container py-8">
           <Breadcrumbs trail={trail} />
           <p className="cc-eyebrow mt-4">{table.category}</p>

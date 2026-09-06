@@ -68,7 +68,7 @@ export function SiteMapPage() {
         )}
       />
 
-      <header className="border-b border-[hsl(var(--rule))] bg-[hsl(var(--surface))]">
+      <header className="cc-page-hero border-b border-[hsl(var(--rule))]">
         <div className="cc-container py-9">
           <Breadcrumbs trail={trail} />
           <h1 className="cc-h1 mt-4">Sitemap</h1>
@@ -267,7 +267,7 @@ export function TopicsIndexPage() {
         )}
       />
 
-      <header className="border-b border-[hsl(var(--rule))] bg-[hsl(var(--surface))]">
+      <header className="cc-page-hero border-b border-[hsl(var(--rule))]">
         <div className="cc-container py-9">
           <Breadcrumbs trail={trail} />
           <h1 className="cc-h1 mt-4">Topics</h1>
@@ -334,7 +334,7 @@ export function TopicPage({ slug }: { slug: string }) {
         )}
       />
 
-      <header className="border-b border-[hsl(var(--rule))] bg-[hsl(var(--surface))]">
+      <header className="cc-page-hero border-b border-[hsl(var(--rule))]">
         <div className="cc-container py-9">
           <Breadcrumbs trail={trail} />
           <p className="cc-eyebrow mt-4">Topic</p>
@@ -410,7 +410,7 @@ export function FaqHubPage() {
         )}
       />
 
-      <header className="border-b border-[hsl(var(--rule))] bg-[hsl(var(--surface))]">
+      <header className="cc-page-hero border-b border-[hsl(var(--rule))]">
         <div className="cc-container py-9">
           <Breadcrumbs trail={trail} />
           <h1 className="cc-h1 mt-4">Questions and answers</h1>

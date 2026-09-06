@@ -60,7 +60,7 @@ export function EntryPage({ entry, nav }: { entry: Entry; nav: NavEntry }) {
         )}
       />
 
-      <header className="border-b border-[hsl(var(--rule))] bg-[hsl(var(--surface))]">
+      <header className="cc-page-hero border-b border-[hsl(var(--rule))]">
         <div className="cc-container py-8 sm:py-10">
           <Breadcrumbs trail={trail} />
 

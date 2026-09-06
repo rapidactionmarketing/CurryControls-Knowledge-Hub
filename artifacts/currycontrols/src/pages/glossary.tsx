@@ -56,7 +56,7 @@ export function GlossaryIndexPage() {
         )}
       />
 
-      <header className="border-b border-[hsl(var(--rule))] bg-[hsl(var(--surface))]">
+      <header className="cc-page-hero border-b border-[hsl(var(--rule))]">
         <div className="cc-container py-9">
           <Breadcrumbs trail={trail} />
           <h1 className="cc-h1 mt-4">Controls and automation glossary</h1>
@@ -192,7 +192,7 @@ export function GlossaryTermPage({ slug }: { slug: string }) {
         )}
       />
 
-      <header className="border-b border-[hsl(var(--rule))] bg-[hsl(var(--surface))]">
+      <header className="cc-page-hero border-b border-[hsl(var(--rule))]">
         <div className="cc-container py-9">
           <Breadcrumbs trail={trail} />
           <div className="mt-4 flex items-start gap-3">

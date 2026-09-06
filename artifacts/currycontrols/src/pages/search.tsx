@@ -45,7 +45,7 @@ export function SearchPage() {
         jsonLd={graph(websiteSchema(), personSchema())}
       />
 
-      <header className="border-b border-[hsl(var(--rule))] bg-[hsl(var(--surface))]">
+      <header className="cc-page-hero border-b border-[hsl(var(--rule))]">
         <div className="cc-container py-9">
           <h1 className="cc-h1">Search</h1>
           <div className="mt-4 flex max-w-2xl items-center gap-3 rounded border border-[hsl(var(--input))] bg-white px-4">

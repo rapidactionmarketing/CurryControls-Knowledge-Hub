@@ -72,12 +72,12 @@ export function MobileNav({ open, onClose }: { open: boolean; onClose: () => voi
         aria-label="Site navigation"
         data-testid="mobile-nav"
       >
-        <div className="flex items-center justify-between border-b border-[hsl(var(--rule))] px-4 py-3">
+        <div className="flex items-center justify-between border-b border-white/15 px-4 py-3">
           <div>
-            <div className="cc-mono text-[0.78rem] font-bold tracking-tight text-[hsl(var(--navy))]">
+            <div className="cc-mono text-[0.78rem] font-bold tracking-tight text-white">
               CURRYCONTROLS.COM
             </div>
-            <div className="text-[0.68rem] text-[hsl(var(--ink-2))]">
+            <div className="text-[0.68rem] text-white/70">
               Controls &amp; Automation Knowledge Hub
             </div>
           </div>
@@ -85,7 +85,7 @@ export function MobileNav({ open, onClose }: { open: boolean; onClose: () => voi
             ref={closeRef}
             type="button"
             onClick={onClose}
-            className="cc-btn cc-btn-ghost -mr-2 p-2"
+            className="cc-btn cc-btn-ghost cc-header-action -mr-2 p-2"
             aria-label="Close navigation"
             data-testid="button-close-nav"
           >
@@ -137,8 +137,8 @@ export function MobileNav({ open, onClose }: { open: boolean; onClose: () => voi
           ))}
 
           {LIVE_SITES.length > 0 && (
-            <div className="mt-5 border-t border-[hsl(var(--rule))] pt-4" data-testid="mobile-sites">
-              <p className="cc-eyebrow mb-2">Other sites by Eric Sullivan</p>
+            <div className="mt-5 border-t border-white/15 pt-4" data-testid="mobile-sites">
+              <p className="cc-eyebrow mb-2 text-white">Other sites by Eric Sullivan</p>
               <ul className="space-y-1">
                 {LIVE_SITES.map((site) => (
                   <li key={site.domain}>
@@ -154,7 +154,7 @@ export function MobileNav({ open, onClose }: { open: boolean; onClose: () => voi
           <Link
             href="/contact"
             onClick={onClose}
-            className="mt-5 flex w-full items-center justify-center gap-2 rounded border border-[hsl(var(--rule))] py-2.5 font-semibold text-[hsl(var(--navy))]"
+            className="mt-5 flex w-full items-center justify-center gap-2 rounded border border-white/30 py-2.5 font-semibold text-white hover:bg-white/10"
           >
             Contact Eric Sullivan
           </Link>

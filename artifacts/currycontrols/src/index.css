@@ -375,8 +375,35 @@
   }
 
   .cc-header {
+    background: hsl(var(--navy));
+    border-bottom: 1px solid hsl(0 0% 100% / 0.16);
+    color: #fff;
+  }
+  .cc-header-search {
+    color: rgb(255 255 255 / 0.72);
+    border-color: rgb(255 255 255 / 0.3);
+    background: rgb(255 255 255 / 0.06);
+  }
+  .cc-header-search:hover {
+    border-color: rgb(255 255 255 / 0.7);
+    background: rgb(255 255 255 / 0.1);
+  }
+  .cc-header-action {
+    color: #fff;
+  }
+  .cc-header .cc-header-action.cc-btn-outline {
+    border-color: rgb(255 255 255 / 0.35);
+    color: #fff;
+    background: transparent;
+  }
+  .cc-header .cc-header-action.cc-btn-outline:hover {
+    border-color: #fff;
+    color: hsl(var(--navy));
     background: #fff;
-    border-bottom: 1px solid hsl(var(--rule));
+  }
+  .cc-header .cc-header-action.cc-btn-ghost:hover {
+    color: #fff;
+    background: rgb(255 255 255 / 0.12);
   }
   .cc-sticky {
     position: sticky;
@@ -396,7 +423,7 @@
     font-weight: 600;
     letter-spacing: 0.015em;
     text-transform: uppercase;
-    color: hsl(var(--navy));
+    color: #fff;
     white-space: nowrap;
   }
   /* Below ~1200px the row can still run out of space. Scrolling it beats
@@ -411,8 +438,8 @@
   }
   .cc-navlink:hover,
   .cc-navlink[data-open='true'] {
-    background: hsl(var(--surface));
-    color: hsl(var(--accent-blue));
+    background: rgb(255 255 255 / 0.12);
+    color: #fff;
   }
   .cc-navlink[data-current='true'] {
     box-shadow: inset 0 -2px 0 hsl(var(--accent-blue));
@@ -423,29 +450,48 @@
     left: 0;
     right: 0;
     top: 100%;
-    background: #fff;
-    border-top: 1px solid hsl(var(--rule));
-    border-bottom: 1px solid hsl(var(--rule));
+    background: linear-gradient(
+      135deg,
+      hsl(var(--navy-2)) 0%,
+      hsl(213 62% 29%) 48%,
+      hsl(210 66% 24%) 100%
+    );
+    border-top: 1px solid rgb(255 255 255 / 0.2);
+    border-bottom: 1px solid rgb(255 255 255 / 0.2);
     box-shadow: 0 18px 36px -18px hsl(var(--navy) / 0.28);
     z-index: 70;
+    color: #fff;
   }
   .cc-mega-col-title {
     font-size: 0.78rem;
     font-weight: 700;
     letter-spacing: 0.07em;
     text-transform: uppercase;
-    color: hsl(var(--navy));
+    color: #fff;
   }
   .cc-mega-link {
     display: block;
     padding: 0.24rem 0;
     font-size: 0.845rem;
     line-height: 1.4;
-    color: hsl(var(--ink-2));
+    color: rgb(255 255 255 / 0.8);
     border-radius: 3px;
   }
   .cc-mega-link:hover {
-    color: hsl(var(--accent-blue));
+    color: #fff;
+    background: rgb(255 255 255 / 0.08);
+  }
+  .cc-mega .cc-eyebrow,
+  .cc-mega .cc-mega-col-title,
+  .cc-mega .cc-mega-link {
+    color: #fff;
+  }
+  .cc-mega .cc-mega-link {
+    color: rgb(255 255 255 / 0.8);
+  }
+  .cc-mega .cc-mega-col-title:hover,
+  .cc-mega .cc-mega-link:hover {
+    color: #fff;
   }
   .cc-mega-scroll {
     max-height: min(70vh, 620px);
@@ -467,7 +513,8 @@
     position: absolute;
     inset: 0 0 0 auto;
     width: min(420px, 100%);
-    background: #fff;
+    background: linear-gradient(160deg, hsl(var(--navy)) 0%, hsl(var(--navy-2)) 100%);
+    color: #fff;
     display: flex;
     flex-direction: column;
   }
@@ -480,15 +527,20 @@
     padding: 0.8rem 0;
     text-align: left;
     font-weight: 600;
-    color: hsl(var(--navy));
-    border-bottom: 1px solid hsl(var(--rule));
+    color: #fff;
+    border-bottom: 1px solid rgb(255 255 255 / 0.16);
   }
   .cc-acc-leaf {
     display: block;
     padding: 0.6rem 0;
-    color: hsl(var(--ink-2));
-    border-bottom: 1px solid hsl(var(--rule) / 0.6);
+    color: rgb(255 255 255 / 0.8);
+    border-bottom: 1px solid rgb(255 255 255 / 0.14);
     font-size: 0.9rem;
+  }
+  .cc-acc-trigger:hover,
+  .cc-acc-leaf:hover {
+    color: #fff;
+    background: rgb(255 255 255 / 0.08);
   }
 
   /* Sticky mobile call action */

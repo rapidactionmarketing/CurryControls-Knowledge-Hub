@@ -248,20 +248,20 @@ function MegaPanel({
     >
       <div className="cc-mega-scroll">
         <div className="cc-container grid gap-7 py-7 lg:grid-cols-[minmax(210px,240px)_1fr]">
-          <div className="border-b border-[hsl(var(--rule))] pb-5 lg:border-b-0 lg:border-r lg:pb-0 lg:pr-7">
-            <div className="mb-2.5 flex items-center gap-2 text-[hsl(var(--accent-blue))]">
+          <div className="border-b border-white/20 pb-5 lg:border-b-0 lg:border-r lg:pb-0 lg:pr-7">
+            <div className="mb-2.5 flex items-center gap-2 text-white">
               <Icon name={section.icon} size={19} />
-              <span className="cc-eyebrow">{section.title}</span>
+              <span className="cc-eyebrow text-white">{section.title}</span>
             </div>
-            <p className="text-[0.845rem] leading-6 text-[hsl(var(--ink-2))]">{section.blurb}</p>
+            <p className="text-[0.845rem] leading-6 text-white/75">{section.blurb}</p>
             <Link
               href={`/${section.slug}`}
-              className="mt-3.5 inline-flex items-center gap-1.5 text-[0.82rem] font-semibold text-[hsl(var(--accent-blue))] hover:text-[hsl(var(--navy))]"
+              className="mt-3.5 inline-flex items-center gap-1.5 text-[0.82rem] font-semibold text-white hover:text-white"
             >
               Browse {section.title}
               <ArrowRight size={14} aria-hidden="true" />
             </Link>
-            <p className="cc-mono mt-3 text-[0.68rem] uppercase tracking-wider text-[hsl(var(--ink-2))]/70">
+            <p className="cc-mono mt-3 text-[0.68rem] uppercase tracking-wider text-white/60">
               {countDescendants(getEntry(`/${section.slug}`)!)} topics
             </p>
           </div>
@@ -284,7 +284,7 @@ function MegaColumn({ node, basePath }: { node: NavNode; basePath: string }) {
 
   return (
     <div>
-      <Link href={path} className="cc-mega-col-title hover:text-[hsl(var(--accent-blue))]">
+      <Link href={path} className="cc-mega-col-title">
         {label(node)}
       </Link>
       {children.length > 0 && (
@@ -323,7 +323,7 @@ function MegaItem({ node, basePath }: { node: NavNode; basePath: string }) {
         </Link>
       )}
       {children.length > 0 && (
-        <ul className="ml-3 border-l border-[hsl(var(--rule))] pl-2.5">
+        <ul className="ml-3 border-l border-white/20 pl-2.5">
           {children.map((child) => (
             <li key={child.slug}>
               <Link href={`${path}/${child.slug}`} className="cc-mega-link text-[0.8rem]">

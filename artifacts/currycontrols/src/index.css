@@ -621,6 +621,30 @@
     border-radius: var(--radius);
     box-shadow: 0 24px 60px hsl(var(--navy) / 0.55);
   }
+  .cc-notice,
+  .cc-notice-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--navy-2)) hsl(var(--navy));
+  }
+  .cc-notice::-webkit-scrollbar,
+  .cc-notice-scroll::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  .cc-notice::-webkit-scrollbar-track,
+  .cc-notice-scroll::-webkit-scrollbar-track {
+    background: hsl(var(--navy));
+  }
+  .cc-notice::-webkit-scrollbar-thumb,
+  .cc-notice-scroll::-webkit-scrollbar-thumb {
+    background: hsl(var(--navy-2));
+    border: 2px solid hsl(var(--navy));
+    border-radius: 999px;
+  }
+  .cc-notice::-webkit-scrollbar-thumb:hover,
+  .cc-notice-scroll::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--accent-blue));
+  }
   .cc-notice-instruction {
     color: #fff;
     font-size: 0.95rem;

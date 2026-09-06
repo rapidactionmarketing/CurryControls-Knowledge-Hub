@@ -426,7 +426,14 @@
     color: hsl(var(--accent-blue));
   }
   .cc-navlink[data-current='true'] {
-    box-shadow: inset 0 -2px 0 hsl(var(--accent-blue));
+    background: hsl(var(--navy));
+    color: #fff;
+    box-shadow: none;
+  }
+  .cc-navlink[data-current='true']:hover,
+  .cc-navlink[data-current='true'][data-open='true'] {
+    background: hsl(var(--navy-2));
+    color: #fff;
   }
 
   .cc-mega {

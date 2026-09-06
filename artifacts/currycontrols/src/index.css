@@ -615,11 +615,40 @@
     width: min(680px, 100%);
     max-height: calc(100dvh - 40px);
     overflow-y: auto;
-    color: hsl(var(--ink));
-    background: #fff;
-    border: 1px solid hsl(var(--rule));
+    color: #fff;
+    background: hsl(var(--navy));
+    border: 1px solid hsl(var(--navy-2));
     border-radius: var(--radius);
     box-shadow: 0 24px 60px hsl(var(--navy) / 0.55);
+  }
+  .cc-notice-instruction {
+    color: #fff;
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+  }
+  .cc-notice-brand {
+    color: #fff;
+    font-size: clamp(0.95rem, 0.84rem + 0.35vw, 1.2rem);
+    letter-spacing: 0.01em;
+  }
+  .cc-notice-secondary-button {
+    border-color: rgb(255 255 255 / 0.45);
+    color: #fff;
+    background: transparent;
+  }
+  .cc-notice-secondary-button:hover {
+    border-color: #fff;
+    color: hsl(var(--navy));
+    background: #fff;
+  }
+  .cc-notice-accept {
+    color: hsl(var(--navy));
+    background: #fff;
+  }
+  .cc-notice-accept:hover {
+    color: hsl(var(--navy));
+    background: hsl(var(--surface));
   }
   /* The full disclaimer inside the notice: a real scroll region so a long
      document can be read without leaving the dialog. */
@@ -628,15 +657,15 @@
     overflow-y: auto;
     overscroll-behavior: contain;
     padding: 1rem 1.1rem;
-    border: 1px solid hsl(var(--rule));
+    border: 1px solid rgb(255 255 255 / 0.2);
     border-radius: var(--radius);
-    background: hsl(var(--surface));
-    color: hsl(var(--ink));
+    background: hsl(var(--navy-2));
+    color: #fff;
     font-size: 0.875rem;
     line-height: 1.65;
   }
   .cc-notice-scroll:focus-visible {
-    outline: 2px solid hsl(var(--accent-blue));
+    outline: 2px solid #fff;
     outline-offset: 2px;
   }
   .cc-notice-scroll .cc-legal-section + .cc-legal-section {
@@ -653,7 +682,7 @@
     letter-spacing: 0.12em;
     text-transform: uppercase;
     font-weight: 700;
-    color: hsl(var(--navy));
+    color: #fff;
     margin-bottom: 0.35rem;
   }
   /* Lists inside legal text: readable bullets, never tiny type. */

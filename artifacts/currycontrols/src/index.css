@@ -534,6 +534,7 @@
     border-color: rgb(255 255 255 / 0.18);
   }
   .cc-page-hero .cc-h1,
+  .cc-page-hero .cc-h3,
   .cc-page-hero .cc-lead,
   .cc-page-hero .cc-eyebrow,
   .cc-page-hero p,
@@ -545,6 +546,14 @@
   }
   .cc-page-hero nav a:hover {
     color: hsl(200 90% 82%) !important;
+  }
+  /* Notices can sit inside a dark hero, but keep their light warning surface
+     and dark body copy so the safety text remains readable. */
+  .cc-page-hero .cc-callout p {
+    color: hsl(var(--ink)) !important;
+  }
+  .cc-page-hero .cc-callout .cc-link {
+    color: hsl(var(--accent-blue)) !important;
   }
 
   /* Sticky mobile call action */

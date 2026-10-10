@@ -13,6 +13,11 @@ RewriteCond %{HTTP_HOST} !^www\. [NC]
 RewriteCond %{HTTP_HOST} !^$
 RewriteRule ^ https://www.%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
 
+# The cPanel build is static and does not own the API. Browser API requests use
+# the VITE_API_BASE_URL origin baked into the build. Stop direct /api requests
+# here so they do not fall through to index.html and masquerade as API JSON.
+RewriteRule ^api(?:/|$) - [R=404,L]
+
 # Keep real files and directories working normally. This is the rule that
 # serves the site: the build prerenders one HTML document per route as
 # <route>/index.html, so a request for /calculators/voltage-drop matches a

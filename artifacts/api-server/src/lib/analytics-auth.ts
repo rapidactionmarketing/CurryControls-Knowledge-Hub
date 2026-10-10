@@ -3,6 +3,7 @@ import type { NextFunction, Request, Response } from "express";
 
 export const ANALYTICS_SESSION_COOKIE = "cc_analytics_session";
 const SESSION_TTL_MS = 8 * 60 * 60 * 1000;
+const productionCookie = process.env.NODE_ENV === "production";
 
 function secret(name: string): string | null {
   const value = process.env[name]?.trim();
@@ -53,8 +54,11 @@ function hasValidSession(req: Request): boolean {
 export function setAnalyticsSession(res: Response): void {
   res.cookie(ANALYTICS_SESSION_COOKIE, createSessionToken(), {
     httpOnly: true,
-    sameSite: "lax",
-    secure: process.env.NODE_ENV === "production",
+    // The cPanel site and the public API are different origins. `none` is
+    // required for the browser to send this session on those credentialed
+    // requests; production HTTPS makes the cookie secure.
+    sameSite: productionCookie ? "none" : "lax",
+    secure: productionCookie,
     maxAge: SESSION_TTL_MS,
     path: "/api/analytics",
   });
@@ -63,8 +67,8 @@ export function setAnalyticsSession(res: Response): void {
 export function clearAnalyticsSession(res: Response): void {
   res.clearCookie(ANALYTICS_SESSION_COOKIE, {
     httpOnly: true,
-    sameSite: "lax",
-    secure: process.env.NODE_ENV === "production",
+    sameSite: productionCookie ? "none" : "lax",
+    secure: productionCookie,
     path: "/api/analytics",
   });
 }

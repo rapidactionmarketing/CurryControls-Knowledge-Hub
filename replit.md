@@ -14,6 +14,10 @@ wastewater industry. Owned and maintained by Eric Sullivan.
 - `PORT` and `BASE_PATH` are required by `vite.config.ts` (the Replit artifact sets both)
 - The site needs the API server running for analytics. In dev, Vite proxies `/api` to
   `http://localhost:8080`; override with `API_ORIGIN`.
+- The cPanel static build must set `VITE_API_BASE_URL` to the public HTTPS origin of the API
+  deployment. The API deployment must allow the site origins with
+  `ANALYTICS_ALLOWED_ORIGINS` (comma-separated, with `https://www.currycontrols.com` and
+  `https://currycontrols.com` allowed by default).
 
 The build runs four stages in order. Skipping one leaves the published directory inconsistent:
 

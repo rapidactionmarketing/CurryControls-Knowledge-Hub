@@ -29,6 +29,11 @@ The contact page posts to `POST /api/contact` on the API server (`artifacts/api-
 
 **API base for the static host.** On the Replit deployment `/api` is same-origin. The cPanel build has no API of its own; the current cPanel deployment does not set `VITE_API_BASE_URL`, so `/api/...` falls back to the static `index.html`. Do not claim contact or analytics API functionality works on the custom domain until a reachable API origin or secure same-domain proxy is configured. `src/lib/api-base.ts` is the intended prefix point.
 
+The analytics dashboard is credentialed cross-origin when served from cPanel. The API must allow
+only the site origins through `ANALYTICS_ALLOWED_ORIGINS`, and its production session cookie must
+be `Secure; SameSite=None`; the summary remains server-side session protected while event
+collection stays anonymous and public.
+
 **Abuse controls:** a hidden honeypot field (`website`) that bots fill and people never see, an in-memory limit of five messages per ten minutes per hashed address, and server-side length caps on every field.
 
 ## Favicon and app icons

@@ -7,6 +7,26 @@ import { logger } from "./lib/logger";
 
 const app: Express = express();
 
+const defaultAllowedOrigins = [
+  "https://www.currycontrols.com",
+  "https://currycontrols.com",
+  ...(process.env.NODE_ENV === "production"
+    ? []
+    : [
+        "http://localhost:23073",
+        "http://localhost:5173",
+        "http://127.0.0.1:23073",
+        "http://127.0.0.1:5173",
+      ]),
+];
+const allowedOrigins = new Set([
+  ...defaultAllowedOrigins,
+  ...(process.env.ANALYTICS_ALLOWED_ORIGINS ?? "")
+    .split(",")
+    .map((origin) => origin.trim().replace(/\/+$/, ""))
+    .filter(Boolean),
+]);
+
 app.use(
   pinoHttp({
     logger,
@@ -26,7 +46,21 @@ app.use(
     },
   }),
 );
-app.use(cors({ origin: true, credentials: true }));
+app.use(
+  cors({
+    credentials: true,
+    origin(origin, callback) {
+      // Requests without an Origin header include same-origin calls and
+      // server-to-server health checks. Cross-origin browser calls must come
+      // from an explicitly approved site origin.
+      if (!origin || allowedOrigins.has(origin.replace(/\/+$/, ""))) {
+        callback(null, true);
+      } else {
+        callback(null, false);
+      }
+    },
+  }),
+);
 app.use(cookieParser());
 app.use(express.json());
 // navigator.sendBeacon can deliver a JSON payload labelled text/plain, so the

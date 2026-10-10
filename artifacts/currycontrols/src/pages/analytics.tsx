@@ -9,11 +9,12 @@ import {
   LogOut,
   RefreshCw,
 } from 'lucide-react';
-import { useGetAnalyticsSummary } from '@workspace/api-client-react';
+import { setBaseUrl, useGetAnalyticsSummary } from '@workspace/api-client-react';
 import type { AnalyticsCount, AnalyticsSearchTerm } from '@workspace/api-client-react';
 import { Seo } from '@/components/seo/seo';
 import { Breadcrumbs } from '@/components/blocks/breadcrumbs';
 import { DailyChart } from '@/components/blocks/daily-chart';
+import { API_BASE, apiUrl } from '@/lib/api-base';
 
 /**
  * First-party analytics dashboard.
@@ -24,6 +25,10 @@ import { DailyChart } from '@/components/blocks/daily-chart';
 
 const RANGES = [7, 30, 90] as const;
 type AuthState = 'checking' | 'signed-out' | 'authenticated';
+
+// The generated query client uses relative URLs by default. Configure it once
+// for the static cPanel build, where the API is a separate public origin.
+setBaseUrl(API_BASE);
 
 async function readJson<T>(response: Response): Promise<T | null> {
   const contentType = response.headers.get('content-type') ?? '';
@@ -46,14 +51,17 @@ export function AnalyticsPage() {
   const { data, isLoading, isError, refetch, isFetching } = useGetAnalyticsSummary(
     { days },
     {
-      query: { enabled: authState === 'authenticated' },
+      query: {
+        enabled: authState === 'authenticated',
+        queryKey: ['/api/analytics/summary', { days }],
+      },
       request: { credentials: 'include' },
     },
   );
 
   useEffect(() => {
     let cancelled = false;
-    void fetch('/api/analytics/session', { credentials: 'include' })
+    void fetch(apiUrl('/api/analytics/session'), { credentials: 'include' })
       .then(async (response) => {
         const result = await readJson<{ authenticated?: boolean; error?: string }>(response);
         if (cancelled) return;
@@ -88,7 +96,7 @@ export function AnalyticsPage() {
     setAuthError('');
 
     try {
-      const response = await fetch('/api/analytics/login', {
+      const response = await fetch(apiUrl('/api/analytics/login'), {
         method: 'POST',
         credentials: 'include',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
@@ -105,7 +113,10 @@ export function AnalyticsPage() {
   }
 
   async function logout() {
-    await fetch('/api/analytics/logout', { method: 'POST', credentials: 'include' }).catch(() => undefined);
+    await fetch(apiUrl('/api/analytics/logout'), {
+      method: 'POST',
+      credentials: 'include',
+    }).catch(() => undefined);
     setAuthState('signed-out');
     setAuthError('');
   }

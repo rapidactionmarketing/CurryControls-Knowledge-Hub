@@ -231,24 +231,39 @@ if (!SITE_URL) {
   process.exit(0);
 }
 
-// A deep route is the check that matters: it is the one that fails when the
-// route directories do not land and the fallback serves the home page.
-const probe = `${SITE_URL}/calculators/voltage-drop`;
-console.log(`[deploy] checking ${probe}`);
+// Deep routes are the checks that matter: they fail when route directories do
+// not land and the fallback serves the home page (or a missing directory
+// returns a hosting-provider error).
+const probes = [
+  { path: '/about/', expectedTitle: 'About — About Knowledge Base' },
+  { path: '/calculators/voltage-drop', expectedTitle: 'Voltage Drop Calculator' },
+];
 
-try {
-  const res = await fetch(probe, { redirect: 'follow' });
-  const html = await res.text();
-  const title = html.match(/<title>([^<]*)<\/title>/)?.[1] ?? '(none)';
+let verificationFailed = false;
+for (const { path, expectedTitle } of probes) {
+  const probe = `${SITE_URL}${path}`;
+  console.log(`[deploy] checking ${probe}`);
 
-  if (title.startsWith('Voltage Drop Calculator')) {
-    console.log(`[deploy] verified. Deep routes are serving their own pages.`);
-  } else {
-    console.error(`[deploy] WARNING: expected the calculator title, got "${title}".`);
-    console.error('[deploy] The route directories may not have extracted; the fallback is serving the home page.');
-    process.exit(1);
+  try {
+    const res = await fetch(probe, { redirect: 'follow' });
+    const html = await res.text();
+    const title = html.match(/<title>([^<]*)<\/title>/)?.[1] ?? '(none)';
+
+    if (res.ok && title.startsWith(expectedTitle)) {
+      console.log(`[deploy] verified ${path} (${res.status}, "${title}").`);
+    } else {
+      console.error(
+        `[deploy] WARNING: expected ${path} to return a page titled "${expectedTitle}", got HTTP ${res.status} with "${title}".`,
+      );
+      verificationFailed = true;
+    }
+  } catch (error) {
+    console.error(`[deploy] could not reach ${probe}:`, error.message);
+    verificationFailed = true;
   }
-} catch (error) {
-  console.error(`[deploy] could not reach ${probe}:`, error.message);
-  console.error('[deploy] The upload and extract succeeded; check the site manually.');
+}
+
+if (verificationFailed) {
+  console.error('[deploy] The upload and extract may have succeeded; route verification failed.');
+  process.exit(1);
 }

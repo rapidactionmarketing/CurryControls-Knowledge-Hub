@@ -24,5 +24,6 @@ export interface AnalyticsSummary {
   phoneClicksByPlacement: AnalyticsCount[];
   topReferrers: AnalyticsCount[];
   outboundClicks: AnalyticsCount[];
+  newsletterSignupsByLocation: AnalyticsCount[];
   webVitals: AnalyticsWebVital[];
 }

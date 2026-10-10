@@ -211,6 +211,11 @@ export function trackContactSubmit(topic: string, path: string): void {
   track({ type: 'contact_submit', path, ts: now(), label: topic || 'unspecified' });
 }
 
+/** Records a completed signup, using a fixed placement label rather than user input. */
+export function trackNewsletterSignup(location: 'footer', path: string): void {
+  track({ type: 'newsletter_signup', path, ts: now(), label: location });
+}
+
 /* ------------------------------------------------------------------ *
  * Automatic collection
  * ------------------------------------------------------------------ */

@@ -75,6 +75,7 @@ export const AnalyticsEventType = {
   pageview: 'pageview',
   phone_click: 'phone_click',
   contact_submit: 'contact_submit',
+  newsletter_signup: 'newsletter_signup',
   search: 'search',
   search_result_open: 'search_result_open',
   outbound_click: 'outbound_click',
@@ -91,7 +92,7 @@ export interface AnalyticsEvent {
   title?: string;
   /** Referring origin only. Query strings are stripped client side. */
   referrer?: string;
-  /** Event-specific dimension. Placement for a phone click, destination host for an outbound click, metric name for a web vital. */
+  /** Event-specific dimension. Placement for a phone click, destination host for an outbound click, location for a newsletter signup, or metric name for a web vital. */
   label?: string;
   /** Numeric measure. Result count, scroll percentage, or vital value. */
   value?: number;
@@ -148,6 +149,7 @@ export interface AnalyticsTotals {
   phoneClicks: number;
   searches: number;
   contactSubmits: number;
+  newsletterSignups: number;
   outboundClicks: number;
 }
 
@@ -164,6 +166,7 @@ export interface AnalyticsSummary {
   phoneClicksByPlacement: AnalyticsCount[];
   topReferrers: AnalyticsCount[];
   outboundClicks: AnalyticsCount[];
+  newsletterSignupsByLocation: AnalyticsCount[];
   webVitals: AnalyticsWebVital[];
 }
 

@@ -205,6 +205,7 @@ pnpm --filter @workspace/api-server run dev</pre>
                 <Stat label="Phone clicks" value={data.totals.phoneClicks} emphasis />
                 <Stat label="Searches" value={data.totals.searches} />
                 <Stat label="Messages started" value={data.totals.contactSubmits} emphasis />
+                 <Stat label="Newsletter signups" value={data.totals.newsletterSignups} emphasis />
                 <Stat label="Outbound clicks" value={data.totals.outboundClicks} />
               </div>
             </section>
@@ -278,6 +279,16 @@ pnpm --filter @workspace/api-server run dev</pre>
                   Outbound clicks
                 </h2>
                 <CountTable rows={data.outboundClicks} keyHeader="Destination" />
+              </section>
+
+              <section aria-labelledby="newsletter-heading">
+                <h2 id="newsletter-heading" className="cc-h2">
+                  Newsletter signups by location
+                </h2>
+                <p className="mt-1.5 text-[0.86rem] text-[hsl(var(--ink-2))]">
+                  Completed signups, grouped by the form placement.
+                </p>
+                <CountTable rows={data.newsletterSignupsByLocation} keyHeader="Location" />
               </section>
 
               <section aria-labelledby="vitals-heading">

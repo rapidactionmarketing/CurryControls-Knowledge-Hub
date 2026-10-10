@@ -193,6 +193,7 @@ components:
             - pageview
             - phone_click
             - contact_submit
+            - newsletter_signup
             - search
             - search_result_open
             - outbound_click
@@ -213,7 +214,8 @@ components:
           type: string
           description: >
             Event-specific dimension. Placement for a phone click, destination
-            host for an outbound click, metric name for a web vital.
+            host for an outbound click, location for a newsletter signup, or
+            metric name for a web vital.
         value:
           type: number
           description: Numeric measure. Result count, scroll percentage, or vital value.
@@ -319,6 +321,8 @@ components:
           type: number
         contactSubmits:
           type: number
+        newsletterSignups:
+          type: number
         outboundClicks:
           type: number
       required:
@@ -327,6 +331,7 @@ components:
         - phoneClicks
         - searches
         - contactSubmits
+        - newsletterSignups
         - outboundClicks
     AnalyticsSummary:
       type: object
@@ -368,6 +373,10 @@ components:
           type: array
           items:
             $ref: "#/components/schemas/AnalyticsCount"
+        newsletterSignupsByLocation:
+          type: array
+          items:
+            $ref: "#/components/schemas/AnalyticsCount"
         webVitals:
           type: array
           items:
@@ -384,5 +393,6 @@ components:
         - phoneClicksByPlacement
         - topReferrers
         - outboundClicks
+        - newsletterSignupsByLocation
         - webVitals
 

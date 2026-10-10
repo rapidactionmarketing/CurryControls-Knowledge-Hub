@@ -13,6 +13,7 @@ export const AnalyticsEventType = {
   pageview: 'pageview',
   phone_click: 'phone_click',
   contact_submit: 'contact_submit',
+  newsletter_signup: 'newsletter_signup',
   search: 'search',
   search_result_open: 'search_result_open',
   outbound_click: 'outbound_click',

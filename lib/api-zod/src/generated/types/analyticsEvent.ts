@@ -16,7 +16,7 @@ export interface AnalyticsEvent {
   title?: string;
   /** Referring origin only. Query strings are stripped client side. */
   referrer?: string;
-  /** Event-specific dimension. Placement for a phone click, destination host for an outbound click, metric name for a web vital. */
+  /** Event-specific dimension. Placement for a phone click, destination host for an outbound click, location for a newsletter signup, or metric name for a web vital. */
   label?: string;
   /** Numeric measure. Result count, scroll percentage, or vital value. */
   value?: number;

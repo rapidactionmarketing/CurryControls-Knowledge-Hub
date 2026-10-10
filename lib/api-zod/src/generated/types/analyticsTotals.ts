@@ -12,5 +12,6 @@ export interface AnalyticsTotals {
   phoneClicks: number;
   searches: number;
   contactSubmits: number;
+  newsletterSignups: number;
   outboundClicks: number;
 }

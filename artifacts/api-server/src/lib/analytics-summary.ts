@@ -20,6 +20,7 @@ export type Summary = {
     phoneClicks: number;
     searches: number;
     contactSubmits: number;
+    newsletterSignups: number;
     outboundClicks: number;
   };
   daily: { date: string; pageviews: number; sessions: number; phoneClicks: number }[];
@@ -29,6 +30,7 @@ export type Summary = {
   phoneClicksByPlacement: Count[];
   topReferrers: Count[];
   outboundClicks: Count[];
+  newsletterSignupsByLocation: Count[];
   webVitals: { metric: string; p75: number; samples: number }[];
 };
 
@@ -72,6 +74,7 @@ export function summarize(
     phoneClicks: 0,
     searches: 0,
     contactSubmits: 0,
+    newsletterSignups: 0,
     outboundClicks: 0,
   };
 
@@ -80,6 +83,7 @@ export function summarize(
   const placements = new Map<string, { label?: string; count: number }>();
   const referrers = new Map<string, { label?: string; count: number }>();
   const outbound = new Map<string, { label?: string; count: number }>();
+  const newsletterSignups = new Map<string, { label?: string; count: number }>();
   const searches = new Map<string, SearchTerm>();
   const vitals = new Map<string, number[]>();
   const daily = new Map<string, { pageviews: number; sessions: number; phoneClicks: number }>();
@@ -117,6 +121,10 @@ export function summarize(
       }
       case "contact_submit":
         totals.contactSubmits += 1;
+        break;
+      case "newsletter_signup":
+        totals.newsletterSignups += 1;
+        bump(newsletterSignups, event.label ?? "unknown");
         break;
       case "outbound_click":
         totals.outboundClicks += 1;
@@ -170,6 +178,7 @@ export function summarize(
     phoneClicksByPlacement: topN(placements, 20),
     topReferrers: topN(referrers, 20),
     outboundClicks: topN(outbound, 20),
+    newsletterSignupsByLocation: topN(newsletterSignups, 20),
     webVitals: [...vitals.entries()]
       .map(([metric, values]) => ({ metric, p75: p75(values), samples: values.length }))
       .sort((a, b) => a.metric.localeCompare(b.metric)),

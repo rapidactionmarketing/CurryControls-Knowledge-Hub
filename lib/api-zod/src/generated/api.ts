@@ -30,12 +30,12 @@ export const collectAnalyticsEventsBodyEventsMax = 50;
 export const CollectAnalyticsEventsBody = zod.object({
   "sessionId": zod.string().max(collectAnalyticsEventsBodySessionIdMax).describe('Random per-session id held in sessionStorage. Not a cookie, not stable across sessions.'),
   "events": zod.array(zod.object({
-  "type": zod.enum(['pageview', 'phone_click', 'contact_submit', 'search', 'search_result_open', 'outbound_click', 'scroll_depth', 'web_vital']),
+  "type": zod.enum(['pageview', 'phone_click', 'contact_submit', 'newsletter_signup', 'search', 'search_result_open', 'outbound_click', 'scroll_depth', 'web_vital']),
   "path": zod.string().describe('Site path the event happened on.'),
   "ts": zod.number().describe('Client timestamp in milliseconds since the epoch.'),
   "title": zod.string().optional(),
   "referrer": zod.string().optional().describe('Referring origin only. Query strings are stripped client side.'),
-  "label": zod.string().optional().describe('Event-specific dimension. Placement for a phone click, destination host for an outbound click, metric name for a web vital.\n'),
+  "label": zod.string().optional().describe('Event-specific dimension. Placement for a phone click, destination host for an outbound click, location for a newsletter signup, or metric name for a web vital.\n'),
   "value": zod.number().optional().describe('Numeric measure. Result count, scroll percentage, or vital value.'),
   "query": zod.string().optional().describe('Search text, for search events only.'),
   "viewport": zod.string().optional().describe('Coarse viewport bucket such as mobile, tablet, or desktop.'),
@@ -70,6 +70,7 @@ export const GetAnalyticsSummaryResponse = zod.object({
   "phoneClicks": zod.number(),
   "searches": zod.number(),
   "contactSubmits": zod.number(),
+  "newsletterSignups": zod.number(),
   "outboundClicks": zod.number()
 }),
   "daily": zod.array(zod.object({
@@ -104,6 +105,11 @@ export const GetAnalyticsSummaryResponse = zod.object({
   "count": zod.number()
 })),
   "outboundClicks": zod.array(zod.object({
+  "key": zod.string(),
+  "label": zod.string().optional(),
+  "count": zod.number()
+})),
+  "newsletterSignupsByLocation": zod.array(zod.object({
   "key": zod.string(),
   "label": zod.string().optional(),
   "count": zod.number()

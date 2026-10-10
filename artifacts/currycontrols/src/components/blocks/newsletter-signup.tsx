@@ -1,5 +1,6 @@
 import { FormEvent, useState } from 'react';
 import { ArrowRight, CheckCircle2, Mail } from 'lucide-react';
+import { trackNewsletterSignup } from '@/lib/analytics';
 
 type Status = 'idle' | 'submitting' | 'success' | 'error';
 
@@ -22,6 +23,7 @@ export function NewsletterSignup() {
       const result = (await response.json().catch(() => null)) as { message?: string } | null;
       if (!response.ok) throw new Error(result?.message || 'The signup could not be completed.');
 
+      trackNewsletterSignup('footer', window.location.pathname);
       setStatus('success');
       setMessage(result?.message || 'You’re on the list.');
       setEmail('');

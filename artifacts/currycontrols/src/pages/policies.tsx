@@ -126,7 +126,7 @@ export function PrivacyPage() {
           'No cookies of any kind, and no advertising or cross-site identifier.',
           'No profile that persists between visits. The session identifier is a random value your browser discards when the tab closes, so a return visit is indistinguishable from a first visit.',
           'No third-party analytics, advertising, tag manager, or social tracking script. Nothing on this site reports to another company.',
-          'Newsletter subscribers are stored on the site’s Hosting.com account so technical updates can be sent. You can unsubscribe from any newsletter message.',
+          'Newsletter addresses are stored outside the public document root on the site’s Hosting.com account. A new address stays pending until you confirm it by email; active subscribers receive occasional CurryControls technical updates, and every update includes a one-click unsubscribe link.',
         ]}
       />
 

@@ -39,7 +39,7 @@ export function NewsletterSignup() {
         <div className="flex items-start gap-2.5 text-white">
           <CheckCircle2 size={17} className="mt-0.5 shrink-0 text-[hsl(var(--accent-blue))]" aria-hidden="true" />
           <div>
-            <div className="font-semibold">You’re on the list.</div>
+            <div className="font-semibold">Check your inbox.</div>
             <p className="mt-1 text-[0.78rem] leading-5 text-white/65">{message}</p>
           </div>
         </div>
@@ -86,7 +86,8 @@ export function NewsletterSignup() {
         </p>
       )}
       <p className="mt-2 text-[0.68rem] leading-4 text-white/45">
-        Your email is used only for CurryControls updates. Unsubscribe instructions will be included.
+        Your email is used only for CurryControls updates. It stays inactive until you confirm it,
+        and every update includes a one-click unsubscribe link.
       </p>
     </div>
   );

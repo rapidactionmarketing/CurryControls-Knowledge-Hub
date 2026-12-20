@@ -1,0 +1,17 @@
+{
+	auto_https off
+	admin off
+}
+
+:{$PORT:3000} {
+	encode gzip zstd
+	@api path /api /api/*
+	handle @api {
+		reverse_proxy 127.0.0.1:8080
+	}
+	handle {
+		root * /app/artifacts/currycontrols/dist/public
+		try_files {path} {path}/index.html {path}.html /index.html
+		file_server
+	}
+}

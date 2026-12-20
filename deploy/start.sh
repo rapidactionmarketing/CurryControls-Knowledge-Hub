@@ -6,6 +6,15 @@ if [ -n "$DATABASE_URL" ]; then
   echo 'creating/updating database tables'
   pnpm --filter @workspace/db run push || echo 'db push failed; the API falls back to file storage'
 fi
+# Contact-form mail settings created on the cPanel host live on the private
+# volume (/data/smtp.env, mode 600), not in the image or in Git. Settings made
+# in Coolify win: the file is used only while SMTP_HOST is unset there.
+if [ -z "$SMTP_HOST" ] && [ -f /data/smtp.env ]; then
+  set -a; . /data/smtp.env; set +a
+  echo "[mail] using contact-form mailbox settings from /data/smtp.env"
+fi
+# Notifications go to the site mailbox itself unless CONTACT_TO is set.
+if [ -z "$CONTACT_TO" ] && [ -n "$SMTP_USER" ]; then export CONTACT_TO="$SMTP_USER"; fi
 echo 'starting api-server on :8080'
 env NODE_ENV=production PORT=8080 node --enable-source-maps artifacts/api-server/dist/index.mjs &
 caddy run --config /app/deploy/Caddyfile --adapter caddyfile &

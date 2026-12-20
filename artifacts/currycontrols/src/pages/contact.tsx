@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { Link } from 'wouter';
 import { CheckCircle2, Mail, Phone } from 'lucide-react';
 import { Seo } from '@/components/seo/seo';
@@ -87,6 +87,16 @@ export function ContactPage() {
   const [delivery, setDelivery] = useState<Delivery>('stored');
   const [sending, setSending] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  /** The confirmation panel's heading: focused and scrolled to once a message is accepted. */
+  const ackRef = useRef<HTMLHeadingElement>(null);
+
+  useEffect(() => {
+    if (phase === 'form') return;
+    const heading = ackRef.current;
+    if (!heading) return;
+    heading.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    heading.focus({ preventScroll: true });
+  }, [phase]);
 
   const set = (key: keyof FormState) => (event: { target: { value: string } }) =>
     setForm((current) => ({ ...current, [key]: event.target.value }));
@@ -183,16 +193,57 @@ export function ContactPage() {
         <div className="grid gap-9 lg:grid-cols-[1fr_340px]">
           <div className="min-w-0 max-w-2xl">
             {phase === 'sent' ? (
-              <div className="cc-card p-6" data-testid="contact-submitted">
+              <div className="cc-card p-6" data-testid="contact-submitted" role="status" aria-live="polite">
                 <div className="flex items-center gap-2 text-[hsl(var(--teal))]">
                   <CheckCircle2 size={18} aria-hidden="true" />
                   <span className="cc-eyebrow">Message sent</span>
                 </div>
-                <h2 className="cc-h2 mt-2">Thank you, your message is on its way</h2>
+                <h2 ref={ackRef} tabIndex={-1} className="cc-h2 mt-2 outline-none">
+                  Thank you, {form.name.trim().split(/\s+/)[0]}. Your message has been received.
+                </h2>
                 <p className="mt-2.5 text-[0.94rem] leading-7 text-[hsl(var(--ink-2))]">
                   {delivery === 'emailed'
                     ? 'Your message has been emailed to Eric Sullivan and kept in the site’s private message log, so it will not be lost. Replies go to the email address you entered.'
                     : 'Your message has been received and kept in the site’s private message log. The email notification to Eric is on its way; if it cannot be delivered, the message is still there and will be read.'}
+                </p>
+                <dl
+                  className="mt-5 grid gap-x-4 gap-y-2 rounded-md border border-[hsl(var(--rule))] p-4 text-[0.9rem] sm:grid-cols-[9rem_1fr]"
+                  data-testid="contact-summary"
+                >
+                  <dt className="font-semibold">Name</dt>
+                  <dd>{form.name.trim()}</dd>
+                  {form.company.trim() && (
+                    <>
+                      <dt className="font-semibold">Company</dt>
+                      <dd>{form.company.trim()}</dd>
+                    </>
+                  )}
+                  <dt className="font-semibold">Reply to</dt>
+                  <dd className="break-all">{form.email.trim()}</dd>
+                  {form.phone.trim() && (
+                    <>
+                      <dt className="font-semibold">Phone</dt>
+                      <dd>{form.phone.trim()}</dd>
+                    </>
+                  )}
+                  {form.topic && (
+                    <>
+                      <dt className="font-semibold">Topic</dt>
+                      <dd>{form.topic}</dd>
+                    </>
+                  )}
+                  {form.subject.trim() && (
+                    <>
+                      <dt className="font-semibold">Subject</dt>
+                      <dd>{form.subject.trim()}</dd>
+                    </>
+                  )}
+                  <dt className="font-semibold">Message</dt>
+                  <dd className="whitespace-pre-wrap text-[hsl(var(--ink-2))]">{form.message.trim()}</dd>
+                </dl>
+                <p className="mt-3 text-[0.85rem] text-[hsl(var(--ink-2))]">
+                  If the email address above is wrong, a reply cannot reach you: write another message
+                  with the right one, or call.
                 </p>
                 <div className="mt-5 flex flex-wrap gap-3">
                   <a href={CONTACT.phoneHref} data-phone-placement="contact-confirmation" className="cc-btn cc-btn-primary">
@@ -210,7 +261,9 @@ export function ContactPage() {
                   <CheckCircle2 size={18} aria-hidden="true" />
                   <span className="cc-eyebrow">Message prepared</span>
                 </div>
-                <h2 className="cc-h2 mt-2">Your email application should have opened</h2>
+                <h2 ref={ackRef} tabIndex={-1} className="cc-h2 mt-2 outline-none">
+                  Your email application should have opened
+                </h2>
                 <p className="mt-2.5 text-[0.94rem] leading-7 text-[hsl(var(--ink-2))]">
                   The message service could not be reached just now, so the details you entered were
                   composed into an email in your own mail application instead. Send it from there. If
